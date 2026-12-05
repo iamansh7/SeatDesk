@@ -3,3 +3,5 @@
 notifications.log
 __pycache__/
 .venv/
+# Generated seed data
+seed.json
