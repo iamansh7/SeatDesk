@@ -62,3 +62,151 @@ An INNER JOIN between trips and bookings would return 46 trips because only 46 o
 ```
 
 **Net Ledger Amount:** 182705 INR (195670 - 12965).
+
+
+
+---
+
+# SeatDesk — Part B: Secured Booking API
+
+## Project Overview
+
+SeatDesk is a bus booking backend application built using Python, FastAPI, SQLAlchemy, and SQLite.
+
+Part B adds secure authentication, JWT-based authorization, trip APIs, booking management, payment handling, cancellation, and operator management.
+
+## Technology Stack
+
+- Python
+- FastAPI
+- Uvicorn
+- SQLAlchemy
+- SQLite
+- Pydantic
+- bcrypt
+- PyJWT
+
+## Project Structure
+
+```text
+SeatDesk/
+├── .env
+├── .env.example
+├── .gitignore
+├── requirements.txt
+├── db.py
+├── models.py
+├── schemas.py
+├── security.py
+├── main.py
+├── load_seed.py
+├── seed_data.py
+├── seed.json
+├── advisories.py
+├── mock_llm.py
+├── sql/
+└── README.md
+```
+
+## Environment Setup
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a `.env` file using `.env.example` as a reference.
+
+The environment variables are:
+
+- DATABASE_URL
+- JWT_SECRET
+- JWT_EXPIRE_MINUTES
+
+## Database Setup
+
+Load the seed data:
+
+```bash
+python load_seed.py
+```
+
+Expected output:
+
+```text
+loaded: users=20 routes=10 trips=50 bookings=110 ledger=102
+```
+
+## Run the Application
+
+```bash
+python -m uvicorn main:app --port 8000
+```
+
+API base URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+Swagger documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+## Part B API Endpoints
+
+### Authentication
+
+| Method | Endpoint |
+|---|---|
+| POST | /auth/register |
+| POST | /auth/login |
+| GET | /auth/me |
+
+### Trips
+
+| Method | Endpoint |
+|---|---|
+| GET | /trips |
+| GET | /trips/{trip_id} |
+
+### Bookings
+
+| Method | Endpoint |
+|---|---|
+| POST | /bookings |
+| GET | /bookings |
+| POST | /bookings/{booking_id}/pay |
+| PATCH | /bookings/{booking_id}/status |
+| POST | /bookings/{booking_id}/cancel |
+
+### Operator
+
+| Method | Endpoint |
+|---|---|
+| GET | /operator/summary |
+| POST | /operator/release-stale-holds |
+
+### Health
+
+| Method | Endpoint |
+|---|---|
+| GET | /health |
+
+## Security
+
+- Passwords are stored as bcrypt hashes.
+- JWT tokens use the HS256 algorithm.
+- Protected endpoints require Bearer authentication.
+- Role-based access controls passenger, operator, and conductor permissions.
+- Password hashes are excluded from API responses.
+
+## Additional API Features
+
+- Request processing time is returned in the `X-Process-Time` header.
+- Request information is logged.
+- CORS allows the configured frontend origin: `http://localhost:5500`.
+- Booking notifications are written to `notifications.log`.
