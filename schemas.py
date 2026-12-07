@@ -50,6 +50,16 @@ class TripPageResponse(BaseModel):
     page: int
     limit: int
 
+# ---------- AI Trip Search ----------
+
+class TripQuery(BaseModel):
+    origin: str | None = None
+    destination: str | None = None
+    max_fare_inr: int | None = None
+    bus_type: str | None = None
+
+class AITripSearchRequest(BaseModel):
+    query: str    
 
 # ---------- Bookings ----------
 
@@ -105,3 +115,4 @@ class ReleaseStaleHoldsResponse(BaseModel):
 
 class HealthResponse(BaseModel):
     status: str
+

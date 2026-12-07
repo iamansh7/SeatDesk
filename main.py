@@ -2,6 +2,7 @@
 import time
 from datetime import datetime, timedelta
 from algo import merge_sorted
+from llm_client import extract_trip_query
 
 from fastapi import (
     FastAPI, Depends, HTTPException, Query, BackgroundTasks
@@ -21,6 +22,8 @@ from schemas import (
     UserResponse,
     TripResponse,
     TripPageResponse,
+    TripQuery,
+    AITripSearchRequest,
     BookingCreate,
     BookingResponse,
     BookingPageResponse,
@@ -720,4 +723,63 @@ def release_stale_holds(
     return {
         "released": len(released_ids),
         "booking_ids": released_ids
+    }
+# ---------- AI Trip Search ----------
+
+@app.post("/ai/search")
+def ai_trip_search(
+    payload: AITripSearchRequest,
+    db: Session = Depends(get_db)
+):
+    try:
+        parsed = extract_trip_query(payload.query)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=str(exc)
+        )
+
+    query = (
+        db.query(Trip)
+        .join(Route, Trip.route_id == Route.id)
+        .filter(Trip.departure_at >= seed_data.DESK_NOW)
+    )
+
+    if parsed.origin:
+        query = query.filter(
+            func.lower(Route.origin) == parsed.origin.lower()
+        )
+
+    if parsed.destination:
+        query = query.filter(
+            func.lower(Route.destination) == parsed.destination.lower()
+        )
+
+    if parsed.bus_type:
+        query = query.filter(
+            func.lower(Trip.bus_type) == parsed.bus_type.lower()
+        )
+
+    if parsed.max_fare_inr is not None:
+        query = query.filter(
+            Trip.fare_inr <= parsed.max_fare_inr
+        )
+
+    total = query.count()
+
+    trips = (
+        query.order_by(Trip.id.asc())
+        .limit(5)
+        .all()
+    )
+
+    items = [
+        make_trip_response(db, trip)
+        for trip in trips
+    ]
+
+    return {
+        "parsed": parsed.model_dump(),
+        "total": total,
+        "trips": items
     }
