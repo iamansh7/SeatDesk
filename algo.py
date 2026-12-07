@@ -90,3 +90,16 @@ def pairs_for_budget_hashed(fares, budget):
     pairs.sort()
 
     return pairs, lookups
+
+
+def cosine_similarity(a, b):
+    """Calculate cosine similarity between two vectors."""
+    dot_product = sum(x * y for x, y in zip(a, b))
+
+    magnitude_a = sum(x * x for x in a) ** 0.5
+    magnitude_b = sum(y * y for y in b) ** 0.5
+
+    if magnitude_a == 0 or magnitude_b == 0:
+        return 0.0
+
+    return dot_product / (magnitude_a * magnitude_b)

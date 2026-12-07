@@ -1,7 +1,9 @@
 
 import time
 from datetime import datetime, timedelta
-from algo import merge_sorted
+import advisories
+from algo import merge_sorted, cosine_similarity
+from mock_llm import mock_embed
 from llm_client import extract_trip_query
 
 from fastapi import (
@@ -783,3 +785,31 @@ def ai_trip_search(
         "total": total,
         "trips": items
     }
+
+
+# ---------- Advisory Search ----------
+
+@app.get("/advisories/search")
+def search_advisories(
+    q: str = Query(..., min_length=3),
+    top_k: int = Query(3, ge=1, le=8)
+):
+    query_vector = mock_embed(q)
+
+    results = []
+
+    for advisory in advisories.ADVISORIES:
+        advisory_text = advisory["title"] + " " + advisory["text"]
+        advisory_vector = mock_embed(advisory_text)
+
+        score = cosine_similarity(query_vector, advisory_vector)
+
+        results.append({
+            "id": advisory["id"],
+            "title": advisory["title"],
+            "score": round(score, 4)
+        })
+
+    results.sort(key=lambda item: (-item["score"], item["id"]))
+
+    return results[:top_k]
