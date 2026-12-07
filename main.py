@@ -1,6 +1,7 @@
 
 import time
 from datetime import datetime, timedelta
+from algo import merge_sorted
 
 from fastapi import (
     FastAPI, Depends, HTTPException, Query, BackgroundTasks
@@ -270,6 +271,63 @@ def get_trip(
         )
 
     return make_trip_response(db, trip)
+
+
+# ---------- Route Timetable ----------
+
+@app.get("/routes/{route_id}/timetable")
+def get_route_timetable(
+    route_id: int,
+    operator_a: str,
+    operator_b: str,
+    db: Session = Depends(get_db)
+):
+    route = db.query(Route).filter(
+        Route.id == route_id
+    ).first()
+
+    if not route:
+        raise HTTPException(
+            status_code=404,
+            detail="Route not found"
+        )
+
+    trips_a = (
+        db.query(Trip)
+        .filter(
+            Trip.route_id == route_id,
+            Trip.operator == operator_a,
+            Trip.departure_at >= seed_data.DESK_NOW
+        )
+        .order_by(Trip.departure_at.asc())
+        .all()
+    )
+
+    trips_b = (
+        db.query(Trip)
+        .filter(
+            Trip.route_id == route_id,
+            Trip.operator == operator_b,
+            Trip.departure_at >= seed_data.DESK_NOW
+        )
+        .order_by(Trip.departure_at.asc())
+        .all()
+    )
+
+    merged_trips = merge_sorted(
+        trips_a,
+        trips_b,
+        key=lambda trip: trip.departure_at
+    )
+
+    return [
+        {
+            "trip_id": trip.id,
+            "operator": trip.operator,
+            "departure_at": trip.departure_at
+        }
+        for trip in merged_trips
+    ]
 
 
 
