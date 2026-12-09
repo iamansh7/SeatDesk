@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SeatDesk | Bus Booking</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header and Navigation -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="#" class="brand">Seat<span>Desk</span></a>
+
+            <form id="login-form" class="login-form">
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero and Search Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+
+                <h1>Travel better.<br>
+                    <span>Travel with SeatDesk.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Find your route, explore available buses
+                    and book your next journey with ease.
+                </p>
+
+                <!-- Small trust points shown under the hero text -->
+                <ul class="hero-points">
+                    <li>Live seat availability</li>
+                    <li>Secure login</li>
+                    <li>Easy seat booking</li>
+                </ul>
+            </div>
+
+            <div class="search-panel">
+                <div class="search-heading">
+                    <h2>Find your next trip</h2>
+                    <p>Choose your route and explore available trips.</p>
+                </div>
+
+                <form id="search-form" class="search-form">
+
+                    <div class="form-field">
+                        <label for="origin">From</label>
+                        <input
+                            type="text"
+                            id="origin"
+                            placeholder="Enter departure city"
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="destination">To</label>
+                        <input
+                            type="text"
+                            id="destination"
+                            placeholder="Enter destination city"
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="max-fare">Maximum fare (INR)</label>
+                        <input
+                            type="text"
+                            id="max-fare"
+                            inputmode="numeric"
+                            placeholder="Your budget"
+                        >
+                    </div>
+
+                    <button type="submit" class="search-btn">
+                        Search trips
+                    </button>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- Search Feedback and Results -->
+        <section class="results-section">
+            <div class="results-heading">
+                <div>
+                    <p class="eyebrow">EXPLORE AVAILABLE BUSES</p>
+                    <h2>Available trips</h2>
+                </div>
+            </div>
+
+            <!-- app.js writes success, error and info messages here -->
+            <p id="message" aria-live="polite"></p>
+
+            <!-- app.js builds the trip cards inside this section -->
+            <section id="trip-list" aria-label="Available trips"></section>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>SeatDesk &copy; 2026. Your journey, made simpler.</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
