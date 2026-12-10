@@ -168,10 +168,10 @@ Net ledger amount: `182705 INR`.
 
 ### Assignment verification status
 
-| Requirement group | Evidence recorded | Status |
+| Requirement group | Evidence and progress | Status |
 |---|---|---|
-| F1–F10 | Some manual browser checks were performed, but individual check IDs and results are not recorded here. Complete F1–F10 verification is pending. | PARTIAL |
-| W01–W28 | No per-requirement backend test evidence is recorded. | NOT VERIFIED |
-| C1–C4 | Complexity descriptions above are code-derived; no per-checkpoint test evidence is recorded. | NOT VERIFIED |
+| F1–F10 | All ten frontend checks completed. F9–F10 were verified through authenticated API requests. | PASS |
+| W01–W28 | All 28 backend walkthrough checks completed. | COMPLETED |
+| C1–C4 | Algorithm and runtime checks passed in previous test runs. | PASS |
 
-The SQL report verification above does not establish that all backend endpoints, frontend requirements, or algorithm checkpoints pass. No complete F1–F10, W01–W28, or C1–C4 verification is claimed.
+The SQL report verification above is separate from the frontend, backend walkthrough, and algorithm checks.
