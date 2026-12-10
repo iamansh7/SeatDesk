@@ -82,10 +82,7 @@ def pairs_for_budget_hashed(fares, budget):
         for i in matching_indices:
             pairs.append((i, j))
 
-        if fare not in earlier_indices:
-            earlier_indices[fare] = []
-
-        earlier_indices[fare].append(j)
+        earlier_indices.setdefault(fare, []).append(j)
 
     pairs.sort()
 
